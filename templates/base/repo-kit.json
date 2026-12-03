@@ -1,0 +1,7 @@
+{
+  "projectName": "{{PROJECT_NAME}}",
+  "language": "{{LANGUAGE}}",
+  "nodeVersion": ">=22",
+  "maxLines": 600,
+  "ratchet": {{RATCHET}}
+}

@@ -1,0 +1,14 @@
+{
+  "docs": {
+    "dirs": ["docs", "skills"]
+  },
+  "workflows": {
+    "requireCiGate": true
+  },
+  "lineRatchet": {
+    "enabled": true,
+    "limit": 600,
+    "baseline": "scripts/line-ratchet-baseline.json",
+    "ignore": ["templates/", "guard-examples/"]
+  }
+}

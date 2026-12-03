@@ -1,0 +1,37 @@
+name: Reusable guardrails
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Set up repository
+        run: node scripts/setup.mjs
+      - name: Check repository policy
+        run: node checks/check-all.mjs
+      - name: Run tests
+        run: node --test checks/*.test.mjs scripts/*.test.mjs guard-examples/ts/guards.test.mjs
+
+  ci-gate:
+    name: ci-gate
+    if: ${{ always() }}
+    needs: [checks]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful checks
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: test "$CHECKS_RESULT" = success
